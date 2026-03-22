@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALEX HUNTER | Hacker Bio</title>
+
+<style>
+:root {
+    --neon: #00ff9f;
+    --bg: #02030a;
+}
+
+body {
+    margin: 0;
+    font-family: monospace;
+    background: black;
+    color: var(--neon);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* MATRIX BACKGROUND */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* MAIN CARD */
+.container {
+    width: 90%;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--neon);
+    box-shadow: 0 0 25px var(--neon);
+    text-align: center;
+}
+
+/* PROFILE */
+.profile-img {
+    width: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 15px var(--neon);
+}
+
+/* NAME GLOW */
+h1 {
+    margin: 10px 0;
+    text-shadow: 0 0 10px var(--neon);
+}
+
+/* TYPE EFFECT */
+.typing {
+    border-right: 2px solid var(--neon);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 7s steps(40, end) forwards, blink 1s infinite;
+}
+
+@keyframes typing {
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    60% { border-color: transparent; }
+}
+
+/* LINKS */
+.link-card {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.link-card:hover {
+    background: var(--neon);
+    color: black;
+    box-shadow: 0 0 14px var(--neon);
+}
+
+/* SOCIAL */
+.social i {
+    margin: 10px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.social i:hover {
+    text-shadow: 0 0 10px var(--neon);
+}
+
+/* STATUS */
+.status {
+    margin-top: 15px;
+    color: #00ffaa;
+    font-size: 12px;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- MATRIX SCRIPT -->
+<canvas id="matrix"></canvas>
+
+<!-- AUTO MUSIC -->
+<audio autoplay loop hidden>
+    <audio autoplay loop>
+    <source src="" type="audio/mpeg"></audio>
+</audio>
+
+<div class="container">
+
+<img src="https://f.top4top.io/p_373349vy36.png" class="profile-img">
+
+<h1>𝗔𝗟𝗘𝗫 𝗛𝗨𝗡𝗧𝗘𝗥</h1>
+
+<p class="typing">SYSTEM SUCSSFULLY RUN...</p>
+
+<a href="#" class="link-card">BD SPAMMER TEACHER</a>
+<a href="#" class="link-card">TELEGRAM BOT DEVPLORE</a>
+<a href="#" class="link-card">HTML MAKER WEBSITE</a>
+<a href="#" class="link-card">ONLY LEGAL OPERATION</a>
+
+<div class="social">
+<a href="https://www.facebook.com/share/1AuyRpAiRK/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a href="https://t.me/alexhuntercct"target="_blank"><i class="fab fa-telegram"></i></a>
+</div>
+
+<div class="status">● SYSTEM || ACTIVE</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+let letters = "01";
+letters = letters.split("");
+
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = [];
+
+for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff9f";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+</script>
+
+</body>
+</html>
